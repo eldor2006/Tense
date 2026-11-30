@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 ta zamon — Ingliz tili grammatikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1d1f;
+  --paper:#f6f4ef;
+  --card:#ffffff;
+  --rule:#ddd7c8;
+  --muted:#6c6657;
+  --s:62%;
+  --l:40%;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eceae2;
+    --paper:#14161a;
+    --card:#1b1e23;
+    --rule:#30333b;
+    --muted:#9a9a90;
+    --s:58%;
+    --l:64%;
+  }
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top: calc(78px + env(safe-area-inset-top,0px));}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;line-height:1.55;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;}
+
+/* ---------- Hero ---------- */
+.hero{max-width:980px;margin:0 auto;padding:44px 22px 18px;}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-0.01em;}
+.hero p{color:var(--muted);max-width:60ch;margin-top:10px;font-size:1rem;}
+.timeline{
+  display:flex;align-items:center;gap:0;margin:26px 0 6px;
+  font-family:'Fraunces',serif;font-weight:600;font-size:0.92rem;
+}
+.timeline .seg{flex:1;text-align:center;padding:10px 6px;border-radius:10px;}
+.timeline .arrow{color:var(--muted);padding:0 6px;}
+
+/* ---------- Navbar ---------- */
+nav.bar{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+  padding-top: env(safe-area-inset-top,0px);
+}
+.bar::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  background:var(--paper);z-index:21;
+}
+.bar-inner{max-width:980px;margin:0 auto;padding:10px 22px;overflow-x:auto;}
+.bar-row{display:flex;gap:18px;min-width:max-content;}
+.bar-group{display:flex;flex-direction:column;gap:6px;}
+.bar-group .label{font-size:0.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-left:4px;}
+.bar-pills{display:flex;gap:6px;}
+.pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.78rem;font-weight:600;white-space:nowrap;
+  padding:6px 10px;border-radius:999px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink);cursor:pointer;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.pill:hover{transform:translateY(-1px);}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:hsl(var(--h) var(--s) var(--l));}
+.pill.active{border-color:hsl(var(--h) var(--s) var(--l));box-shadow:0 0 0 1px hsl(var(--h) var(--s) var(--l)) inset;}
+
+/* ---------- Tense cards ---------- */
+main{max-width:980px;margin:0 auto;padding:30px 22px 100px;}
+.tense{
+  --accent:hsl(var(--h) var(--s) var(--l));
+  scroll-margin-top:90px;
+  margin-bottom:26px;
+  border:1px solid var(--rule);
+  border-left:5px solid var(--accent);
+  border-radius:14px;background:var(--card);
+  padding:22px 24px 20px;
+}
+.tense .kicker{
+  font-size:0.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent);
+}
+.tense h2{font-size:1.3rem;margin:3px 0 2px;}
+.tense .en-name{color:var(--muted);font-size:0.9rem;margin-bottom:12px;}
+.tense .rule{font-size:0.95rem;margin-bottom:14px;}
+.tense .rule b{color:var(--accent);}
+
+.formula-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:8px;margin-bottom:16px;
+}
+.formula{
+  background:color-mix(in srgb, var(--accent) 10%, var(--card));
+  border:1px solid color-mix(in srgb, var(--accent) 30%, var(--rule));
+  border-radius:9px;padding:9px 12px;font-size:0.85rem;
+}
+.formula span.tag{font-weight:700;color:var(--accent);margin-right:6px;}
+
+h3.sub{font-size:0.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 0 8px;}
+
+.examples{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.examples li{font-size:0.93rem;padding-left:14px;position:relative;}
+.examples li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+.examples .uz{color:var(--muted);}
+
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.signals span{
+  font-size:0.78rem;padding:4px 10px;border-radius:999px;
+  background:color-mix(in srgb, var(--accent) 14%, var(--card));
+  border:1px solid color-mix(in srgb, var(--accent) 30%, var(--rule));
+}
+
+.practice{
+  margin-top:16px;display:flex;align-items:flex-start;gap:12px;
+  background:color-mix(in srgb, var(--accent) 6%, var(--card));
+  border:1px dashed color-mix(in srgb, var(--accent) 40%, var(--rule));
+  border-radius:10px;padding:12px 14px;
+}
+.practice .ptext{flex:1;font-size:0.9rem;}
+.practice .pans{display:none;color:var(--accent);font-weight:700;margin-top:4px;}
+.practice .pans.shown{display:block;}
+.practice button{
+  flex-shrink:0;font-size:0.78rem;font-weight:600;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--rule);background:var(--paper);
+  color:var(--ink);cursor:pointer;
+}
+.practice button.shown{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+footer{text-align:center;color:var(--muted);font-size:0.82rem;padding:10px 22px 50px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>12 ta zamon — bitta sahifada</h1>
+  <p>Ingliz tilidagi barcha zamonlar: qoidasi, formulasi, misollari va signal so'zlari bilan. Pastdagi navbardan istalgan zamonga o'tib, mashq qismida o'zingizni sinab ko'ring.</p>
+  <div class="timeline">
+    <div class="seg" style="background:color-mix(in srgb, hsl(45 var(--s) var(--l)) 16%, transparent); color:hsl(45 var(--s) var(--l));">O'TGAN — Past</div>
+    <div class="arrow">→</div>
+    <div class="seg" style="background:color-mix(in srgb, hsl(135 var(--s) var(--l)) 16%, transparent); color:hsl(135 var(--s) var(--l));">HOZIRGI — Present</div>
+    <div class="arrow">→</div>
+    <div class="seg" style="background:color-mix(in srgb, hsl(255 var(--s) var(--l)) 16%, transparent); color:hsl(255 var(--s) var(--l));">KELASI — Future</div>
+  </div>
+</header>
+
+<nav class="bar"><div class="bar-inner"><div class="bar-row" id="navRow"></div></div></nav>
+
+<main id="main"></main>
+
+<footer>12 ta zamon &middot; har birining o'z rangi va mashqi bilan</footer>
+
+<script>
+const TENSES = [
+  {id:"ps", group:"Present", h:0,
+   uz:"Present Simple", en:"Oddiy hozirgi zamon",
+   rule:"Doimiy, takrorlanadigan ish-harakatlar va odatlar uchun ishlatiladi.",
+   formulas:[["+","Ega + V1 (s/es)"],["−","Ega + do/does + not + V1"],["?","Do/Does + ega + V1?"]],
+   examples:[
+     ["I work in a bank.","Men bankda ishlayman."],
+     ["She doesn't like coffee.","U qahva yoqtirmaydi."],
+     ["Do you speak English?","Siz ingliz tilida gapirasizmi?"]
+   ],
+   signals:["always","usually","often","sometimes","every day","never"],
+   practice:{q:"She ___ (go) to school every day.", a:"goes"}
+  },
+  {id:"pc", group:"Present", h:30,
+   uz:"Present Continuous", en:"Hozirgi davomiy zamon",
+   rule:"Hozir, ayni vaqtda davom etayotgan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + am/is/are + V-ing"],["−","Ega + am/is/are + not + V-ing"],["?","Am/Is/Are + ega + V-ing?"]],
+   examples:[
+     ["I am reading a book now.","Men hozir kitob o'qiyapman."],
+     ["They are not watching TV.","Ular televizor ko'rmayapti."],
+     ["Is he working today?","U bugun ishlayaptimi?"]
+   ],
+   signals:["now","at the moment","Look!","Listen!","currently"],
+   practice:{q:"Look! The children ___ (play) in the garden.", a:"are playing"}
+  },
+  {id:"pp", group:"Present", h:60,
+   uz:"Present Perfect", en:"Hozirgi tugallangan zamon",
+   rule:"O'tmishda bajarilgan, natijasi hozirgi payt bilan bog'liq bo'lgan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + have/has + V3"],["−","Ega + have/has + not + V3"],["?","Have/Has + ega + V3?"]],
+   examples:[
+     ["I have visited Paris twice.","Men Parijga ikki marta borganman."],
+     ["She hasn't finished her homework yet.","U uy vazifasini hali tugatmagan."],
+     ["Have you ever eaten sushi?","Siz hech sushi yeganmisiz?"]
+   ],
+   signals:["just","already","yet","ever","never","since","for"],
+   practice:{q:"We ___ (live) here for ten years.", a:"have lived"}
+  },
+  {id:"ppc", group:"Present", h:90,
+   uz:"Present Perfect Continuous", en:"Hozirgi tugallangan davomiy zamon",
+   rule:"O'tmishda boshlangan va hozirgacha davom etayotgan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + have/has + been + V-ing"],["−","Ega + have/has + not + been + V-ing"],["?","Have/Has + ega + been + V-ing?"]],
+   examples:[
+     ["I have been studying English for three years.","Men uch yildan beri ingliz tilini o'rganyapman."],
+     ["He hasn't been feeling well lately.","U so'nggi paytlarda o'zini yaxshi his qilmayapti."],
+     ["Have you been waiting long?","Siz uzoq kutyapsizmi?"]
+   ],
+   signals:["since","for","all day","lately","recently","how long"],
+   practice:{q:"She ___ (work) here since 2020.", a:"has been working"}
+  },
+  {id:"pst", group:"Past", h:135,
+   uz:"Past Simple", en:"Oddiy o'tgan zamon",
+   rule:"O'tmishda sodir bo'lib tugagan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + V2"],["−","Ega + did + not + V1"],["?","Did + ega + V1?"]],
+   examples:[
+     ["I visited my grandmother last week.","Men o'tgan hafta buvimni ko'rdim."],
+     ["They didn't go to the party.","Ular ziyofatga bormadi."],
+     ["Did you watch the match yesterday?","Siz kecha o'yinni ko'rdingizmi?"]
+   ],
+   signals:["yesterday","last week","ago","in 2010","last year"],
+   practice:{q:"She ___ (buy) a new phone last month.", a:"bought"}
+  },
+  {id:"pstc", group:"Past", h:165,
+   uz:"Past Continuous", en:"O'tgan davomiy zamon",
+   rule:"O'tmishdagi ma'lum bir vaqtda davom etayotgan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + was/were + V-ing"],["−","Ega + was/were + not + V-ing"],["?","Was/Were + ega + V-ing?"]],
+   examples:[
+     ["I was sleeping when you called.","Siz qo'ng'iroq qilganingizda men uxlayotgan edim."],
+     ["They weren't listening to the teacher.","Ular o'qituvchini tinglamayotgan edi."],
+     ["What were you doing at 8 p.m.?","Siz kecha soat 8 da nima qilayotgan edingiz?"]
+   ],
+   signals:["while","when","at that moment","all day yesterday"],
+   practice:{q:"While I ___ (cook), the phone rang.", a:"was cooking"}
+  },
+  {id:"pstp", group:"Past", h:195,
+   uz:"Past Perfect", en:"O'tgan tugallangan zamon",
+   rule:"O'tmishdagi boshqa bir ish-harakatdan oldin tugallangan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + had + V3"],["−","Ega + had + not + V3"],["?","Had + ega + V3?"]],
+   examples:[
+     ["The train had left before we arrived.","Biz yetib kelgunimizcha poyezd ketib bo'lgan edi."],
+     ["She hadn't eaten anything before the meeting.","U uchrashuvdan oldin hech narsa yemagan edi."],
+     ["Had you finished the report before noon?","Siz tushlikdan oldin hisobotni tugatgan edingizmi?"]
+   ],
+   signals:["before","after","already","by the time","when"],
+   practice:{q:"By the time we arrived, the film ___ (start).", a:"had started"}
+  },
+  {id:"pstpc", group:"Past", h:225,
+   uz:"Past Perfect Continuous", en:"O'tgan tugallangan davomiy zamon",
+   rule:"O'tmishdagi ma'lum bir vaqtgacha qancha muddat davom etgan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + had + been + V-ing"],["−","Ega + had + not + been + V-ing"],["?","Had + ega + been + V-ing?"]],
+   examples:[
+     ["I had been working for five hours when the power went off.","Svet o'chganda men besh soatdan beri ishlab kelayotgan edim."],
+     ["She hadn't been sleeping well before the trip.","U sayohatdan oldin yaxshi uxlamayotgan edi."],
+     ["How long had they been waiting?","Ular qancha vaqt kutayotgan edi?"]
+   ],
+   signals:["for","since","before","how long","until that moment"],
+   practice:{q:"He ___ (study) for three hours before he took a break.", a:"had been studying"}
+  },
+  {id:"fs", group:"Future", h:255,
+   uz:"Future Simple", en:"Oddiy kelasi zamon",
+   rule:"Kelajakda sodir bo'ladigan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + will + V1"],["−","Ega + will + not + V1"],["?","Will + ega + V1?"]],
+   examples:[
+     ["I will call you tomorrow.","Men ertaga sizga qo'ng'iroq qilaman."],
+     ["She won't come to the party.","U ziyofatga kelmaydi."],
+     ["Will you help me with this?","Siz menga yordam berasizmi?"]
+   ],
+   signals:["tomorrow","next week","soon","in the future"],
+   practice:{q:"We ___ (travel) to Samarkand next summer.", a:"will travel"}
+  },
+  {id:"fc", group:"Future", h:285,
+   uz:"Future Continuous", en:"Kelasi davomiy zamon",
+   rule:"Kelajakdagi ma'lum bir vaqtda davom etayotgan bo'ladigan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + will + be + V-ing"],["−","Ega + will + not + be + V-ing"],["?","Will + ega + be + V-ing?"]],
+   examples:[
+     ["I will be working at 9 p.m. tomorrow.","Ertaga soat 9 da men ishlayotgan bo'laman."],
+     ["They won't be studying this time next week.","Kelasi hafta shu payt ular o'qimayotgan bo'ladi."],
+     ["Will you be using the car tonight?","Siz bugun kechqurun mashinadan foydalanasizmi?"]
+   ],
+   signals:["at this time tomorrow","this time next week"],
+   practice:{q:"At 8 p.m. tomorrow, she ___ (fly) to London.", a:"will be flying"}
+  },
+  {id:"fp", group:"Future", h:315,
+   uz:"Future Perfect", en:"Kelasi tugallangan zamon",
+   rule:"Kelajakdagi ma'lum bir vaqtgacha tugallangan bo'ladigan ish-harakat uchun ishlatiladi.",
+   formulas:[["+","Ega + will + have + V3"],["−","Ega + will + not + have + V3"],["?","Will + ega + have + V3?"]],
+   examples:[
+     ["I will have finished the project by Friday.","Juma kunigacha men loyihani tugatgan bo'laman."],
+     ["She won't have arrived by the time we start.","Biz boshlaguncha u yetib kelmagan bo'ladi."],
+     ["Will you have completed the course by June?","Iyungacha siz kursni tugatgan bo'lasizmi?"]
+   ],
+   signals:["by the time","by then","before","by + vaqt"],
+   practice:{q:"By next year, he ___ (graduate).", a:"will have graduated"}
+  },
+  {id:"fpc", group:"Future", h:345,
+   uz:"Future Perfect Continuous", en:"Kelasi tugallangan davomiy zamon",
+   rule:"Kelajakdagi ma'lum bir vaqtgacha qancha muddat davom etayotgan bo'lishini ifodalaydi.",
+   formulas:[["+","Ega + will + have + been + V-ing"],["−","Ega + will + not + have + been + V-ing"],["?","Will + ega + have + been + V-ing?"]],
+   examples:[
+     ["By next month, I will have been working here for five years.","Kelasi oygacha men bu yerda besh yildan beri ishlab kelgan bo'laman."],
+     ["She will have been studying for six hours by the time the exam starts.","Imtihon boshlanguncha u olti soatdan beri o'qigan bo'ladi."],
+     ["Will they have been living here for ten years by 2030?","2030 yilga borib ular bu yerda o'n yildan beri yashagan bo'ladimi?"]
+   ],
+   signals:["by the time","for + muddat","by then"],
+   practice:{q:"By 2025, she ___ (teach) for 20 years.", a:"will have been teaching"}
+  },
+];
+
+const GROUPS = ["Present","Past","Future"];
+const GROUP_LABEL = {Present:"Hozirgi", Past:"O'tgan", Future:"Kelasi"};
+
+const navRow = document.getElementById('navRow');
+const mainEl = document.getElementById('main');
+
+GROUPS.forEach(g=>{
+  const col = document.createElement('div');
+  col.className = 'bar-group';
+  const label = document.createElement('div');
+  label.className = 'label';
+  label.textContent = GROUP_LABEL[g];
+  const pills = document.createElement('div');
+  pills.className = 'bar-pills';
+  TENSES.filter(t=>t.group===g).forEach(t=>{
+    const a = document.createElement('a');
+    a.className = 'pill';
+    a.href = '#' + t.id;
+    a.dataset.id = t.id;
+    a.style.setProperty('--h', t.h);
+    a.innerHTML = '<span class="dot"></span>' + t.uz;
+    pills.appendChild(a);
+  });
+  col.appendChild(label);
+  col.appendChild(pills);
+  navRow.appendChild(col);
+});
+
+TENSES.forEach((t, idx)=>{
+  const sec = document.createElement('section');
+  sec.className = 'tense';
+  sec.id = t.id;
+  sec.style.setProperty('--h', t.h);
+
+  const formulasHtml = t.formulas.map(f=>
+    '<div class="formula"><span class="tag">' + f[0] + '</span>' + f[1] + '</div>'
+  ).join('');
+
+  const examplesHtml = t.examples.map(e=>
+    '<li>' + e[0] + ' <span class="uz">— ' + e[1] + '</span></li>'
+  ).join('');
+
+  const signalsHtml = t.signals.map(s=>'<span>' + s + '</span>').join('');
+
+  sec.innerHTML =
+    '<div class="kicker">' + (idx+1) + ' / 12 &middot; ' + GROUP_LABEL[t.group] + ' zamon</div>' +
+    '<h2>' + t.uz + '</h2>' +
+    '<div class="en-name">' + t.en + '</div>' +
+    '<div class="rule"><b>Qoida:</b> ' + t.rule + '</div>' +
+    '<div class="formula-grid">' + formulasHtml + '</div>' +
+    '<h3 class="sub">Misollar</h3>' +
+    '<ul class="examples">' + examplesHtml + '</ul>' +
+    '<h3 class="sub">Signal so\'zlar</h3>' +
+    '<div class="signals">' + signalsHtml + '</div>' +
+    '<div class="practice">' +
+      '<div class="ptext">' + t.practice.q + '<div class="pans">&#10003; ' + t.practice.a + '</div></div>' +
+      '<button type="button">Javob</button>' +
+    '</div>';
+
+  const btn = sec.querySelector('.practice button');
+  const ans = sec.querySelector('.pans');
+  btn.addEventListener('click', ()=>{
+    const shown = ans.classList.toggle('shown');
+    btn.classList.toggle('shown', shown);
+    btn.textContent = shown ? 'Yopish' : 'Javob';
+  });
+
+  mainEl.appendChild(sec);
+});
+
+// Scrollspy: highlight the pill matching the section in view
+const pills = Array.from(document.querySelectorAll('.pill'));
+const sections = TENSES.map(t=>document.getElementById(t.id));
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      pills.forEach(p=>p.classList.toggle('active', p.dataset.id === id));
+    }
+  });
+}, {rootMargin:'-96px 0px -70% 0px', threshold:0.1});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
